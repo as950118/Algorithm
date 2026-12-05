@@ -4,14 +4,15 @@ class Solution:
         Do not return anything, modify nums in-place instead.
         """
         n = len(nums)
-        m = n
+        count = 1
         idx = 0
-        while idx < m:
+        while idx < n:
             if nums[idx] == 0:
                 for i in range(idx, n-1):
                     nums[i] = nums[i+1]
-                nums[-1] = 0
-                m = m - 1
+                nums[-count] = 0
+                n = n - 1
+                count = count + 1
             else:
                 idx = idx + 1
         
