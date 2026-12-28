@@ -10,15 +10,11 @@ class Solution:
     right = 2**31 - 1
     def guessNumber(self, n: int) -> int:
         g = guess(n)
-        if g == -1:
-            temp = self.left + (n - self.left) // 2
-            self.right = n
-            n = temp
-            return self.guessNumber(n)
-        elif g == 1:
-            temp = n + (self.right - n) // 2
-            self.left = n
-            n = temp
-            return self.guessNumber(n)
-        else:
+        if g == 0:
             return n
+        if g == -1:
+            self.right = n
+        elif g == 1:
+            self.left = n
+        n = self.left + (self.right - self.left) // 2
+        return self.guessNumber(n)
